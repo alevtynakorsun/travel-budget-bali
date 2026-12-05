@@ -1,17 +1,17 @@
-# TravelBudget: аналіз витрат на подорож до Балі
+# TravelBudget: Bali Trip Expense Analysis
 
-Навчальний проєкт на Python для очищення та аналізу витрат
-на подорож із використанням CSV, Excel, SQLite та API НБУ
+A Python learning project for cleaning and analyzing travel
+expenses using CSV, Excel, SQLite, and the NBU API
 
-## Мета
+## Goal
 
-Перевірити якість даних, перерахувати операції в гривні
-та порівняти фактичні витрати із загальним бюджетом
-і бюджетами за категоріями
+Validate data quality, convert transaction amounts to Ukrainian
+hryvnias, and compare actual spending with the total trip budget
+and category budgets
 
-Період подорожі: 21 березня — 14 квітня 2026 року
+Trip dates: March 21 – April 14, 2026
 
-## Інструменти
+## Tools
 
 - Python
 - pandas
@@ -19,84 +19,86 @@
 - sqlite3
 - Google Colab
 
-## Джерела даних
+## Data Sources
 
-- CSV — операції у валютах IDR, USD, EUR та UAH
-- Excel — загальний бюджет і бюджети за категоріями
-- SQLite — відповідності категорій та інформація про подорож
-- API НБУ — офіційні курси валют на дати операцій
+- CSV — transactions in IDR, USD, EUR, and UAH
+- Excel — the total trip budget and category budgets
+- SQLite — category mappings and trip details
+- NBU API — official exchange rates for transaction dates
 
-## Обробка даних
+## Data Processing
 
-- Видалення повних дублікатів
-- Перевірка обов’язкових полів, валют, сум і дат
-- Перевірка належності операцій до відомої подорожі
-- Уніфікація категорій за довідником
-- Перетворення логічних полів зі збереженням невідомих значень
-- Отримання курсів валют із перевіркою HTTP-статусу,
-  наявності даних і відповідності валюти
-- Перерахунок сум у гривні за курсом на одну одиницю валюти
-- Врахування повернення коштів
-- Аналіз за категоріями, днями та медичними подіями
-- Експорт результатів у CSV і перевірка збережених даних
+- Remove exact duplicate records
+- Validate required fields, currencies, amounts, and dates
+- Check that transactions belong to a known trip
+- Standardize categories using a reference table
+- Convert Boolean fields while preserving unknown values
+- Retrieve exchange rates with checks for HTTP status,
+  non-empty responses, and matching currency codes
+- Convert amounts to UAH using exchange rates per currency unit
+- Account for refunds
+- Analyze spending by category, day, and medical event
+- Export results to CSV and validate the saved data
 
-## Структура проєкту
+## Project Structure
 
-- TravelBudget.ipynb — код, пояснення та результати аналізу
-- raw/ — початкові CSV, Excel та SQLite
-- processed/ — оброблені дані й звіти
+- TravelBudget.ipynb — code, explanations, and analysis results
+- raw/ — source CSV, Excel, and SQLite files
+- processed/ — cleaned data and reports
 
-## Як запустити
+## How to Run
 
-1. Завантажити папку TravelBudget у Google Drive
-2. Відкрити TravelBudget.ipynb у Google Colab
-3. Перевірити шляхи до файлів у коді та їхні назви
-4. Переконатися, що в папці TravelBudget є папка processed
-5. Запустити всі ячейки зверху вниз і дозволити підключення
-   Google Drive, коли з’явиться запит
+1. Upload the TravelBudget folder to Google Drive
+2. Open TravelBudget.ipynb in Google Colab
+3. Check the file paths and filenames in the code
+4. Make sure the TravelBudget folder contains a processed folder
+5. Run all cells from top to bottom and allow Google Drive
+   access when prompted
 
-Поточний notebook використовує шлях
-/content/drive/MyDrive/TravelBudget/
+The notebook currently uses this path:
+`/content/drive/MyDrive/TravelBudget/`
 
-Для отримання курсів потрібне підключення до інтернету
-Повний запуск повторно надсилає запити до API НБУ
-та перезаписує вихідні CSV-файли
+An internet connection is required to retrieve exchange rates
 
-## Основні результати
+A full run sends new requests to the NBU API and overwrites
+the output CSV files
 
-- Вхідні дані — 93 записи
-- Видалено 4 зайві дублікати
-- Відхилено 9 некоректних записів
-- До аналізу включено 80 операцій
-- Витрати з урахуванням повернення — 120 579,95 грн
-- Загальний бюджет — 90 000 грн
-- Перевищення бюджету — 30 579,95 грн, або 33,98%
-- Найбільше перевищення в гривнях — проживання:
-  22 025,56 грн
-- Витрати за двома медичними подіями разом із супутнім
-  транспортом — 15 882,05 грн, або 13,17% загальних витрат
+## Key Results
 
-## Вихідні файли
+- Input data — 93 records
+- Removed 4 duplicate records
+- Rejected 9 invalid records
+- Included 80 transactions in the analysis
+- Total spending after refunds — UAH 120,579.95
+- Total budget — UAH 90,000
+- Budget overrun — UAH 30,579.95, or 33.98%
+- Largest budget overrun in UAH — accommodation:
+  UAH 22,025.56
+- Spending associated with two medical events, including
+  related transportation — UAH 15,882.05, or 13.17%
+  of total spending
 
-У папці processed зберігаються:
+## Output Files
 
-- expenses_clean.csv — очищені операції та розраховані суми
-- expenses_rejected.csv — відхилені записи
-- fx_rates.csv — отримані курси іноземних валют
-- category_comparison.csv — порівняння бюджету й факту
-  за категоріями
-- daily_spending.csv — витрати за днями
-- medical_event_spending.csv — витрати за медичними подіями
+The processed folder contains:
 
-## Походження даних та обмеження
+- expenses_clean.csv — cleaned transactions and calculated amounts
+- expenses_rejected.csv — rejected records
+- fx_rates.csv — retrieved foreign exchange rates
+- category_comparison.csv — budget versus actual spending
+  by category
+- daily_spending.csv — spending by day
+- medical_event_spending.csv — spending by medical event
 
-Витрати, бюджети й назви продавців є синтетичними
-навчальними даними, а медичні витрати не є фактичними рахунками
+## Data Origin and Limitations
 
-Дати подорожі надані авторкою
+Expenses, budgets, and merchant names are synthetic training data
+Medical expenses do not represent actual invoices
 
-Перерахунок виконано за офіційними курсами НБУ
-Фактичні банківські курси та комісії можуть відрізнятися
+The trip dates are from my actual trip
 
-Результати демонструють роботу з навчальним набором даних
-і не відображають фактичну вартість подорожі авторки
+Currency conversion uses official NBU exchange rates
+Actual bank exchange rates and fees may differ
+
+The results demonstrate analysis of a training dataset
+and do not represent the actual cost of my trip
