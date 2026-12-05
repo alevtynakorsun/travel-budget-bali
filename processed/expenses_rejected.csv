@@ -1,0 +1,10 @@
+expense_id,trip_id,expense_date,amount,currency,category,merchant,description,payment_method,transaction_type,event,planned,receipt_available
+BALI_0090,TRIP_BALI_001,26.03.2026,,IDR,Coffee.Shop,Demo Bali Cafe,Coffee and breakfast,cash,expense,none,yes,unknown
+BALI_0093,TRIP_BALI_001,2026-04-01,125000,,Food,Demo Warung,Missing currency example,card,expense,none,yes,yes
+BALI_0096,TRIP_BALI_001,,65000,IDR,Food,Demo Warung,Missing date example,cash,expense,none,yes,no
+,TRIP_BALI_001,2026-03-26,75000,IDR,Transport,Demo Ride,Missing operation ID example,cash,expense,none,yes,unknown
+BALI_0095,TRIP_BALI_001,2026-04-04,40.00,XYZ,Other,Demo Store,Unknown currency example,card,expense,none,yes,yes
+BALI_0092,TRIP_BALI_001,2026-03-28,unknown,IDR,Shopping,Demo Market,Unknown amount example,card,expense,none,yes,yes
+BALI_0098,TRIP_BALI_001,2026-03-30,-100000,IDR,Shopping,Demo Market,Invalid negative magnitude example,card,expense,none,yes,yes
+BALI_0091,TRIP_BALI_001,2026-02-30,75000,IDR,Food,Demo Warung,Invalid date example,cash,expense,none,yes,no
+BALI_0094,TRIP_BALI_999,2026-04-03 00:00:00,50000.0,IDR,Cafe,Demo Cafe,Unknown trip example,cash,expense,none,yes,no
